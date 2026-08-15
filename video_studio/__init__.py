@@ -1,0 +1,1 @@
+"""Video agent — narrated slideshow generator."""

@@ -1,0 +1,1 @@
+{"root":["./src/main.tsx","./src/api/client.ts","./src/pages/NewTask.tsx","./src/pages/SettingsPage.tsx","./src/pages/TaskDetail.tsx","./src/pages/TaskList.tsx","./src/pages/TemplatesPage.tsx","./src/types/index.ts"],"version":"5.9.3"}

@@ -1,0 +1,43 @@
+services:
+  # Video Studio frontend (React SPA, served by nginx)
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    ports:
+      - "${WEB_PORT:-3000}:80"
+    depends_on:
+      - backend
+
+  # Video Studio backend (FastAPI)
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    restart: unless-stopped
+    ports:
+      - "${API_PORT:-8080}:8080"
+    environment:
+      - SECRET_KEY=${SECRET_KEY:-change-me-to-a-long-random-string}
+      - DATABASE_URL=sqlite:////data/video_studio.db
+      - AEGRA_URL=${AEGRA_URL:-http://aegra:2026}
+      - OUTPUT_DIR=/output
+      - BGM_DIR=/bgm
+    volumes:
+      - video_data:/data
+      - ${VIDEO_OUTPUT_DIR:-./output}:/output:rw
+      - ${BGM_DIR:-./bgm}:/bgm:ro
+    # Reach the existing Aegra server on the aegra_default network.
+    networks:
+      - default
+      - aegra_default
+
+networks:
+  # Reuse the network created by the Aegra deployment at /home/hbpc/docker/aegra.
+  # Create it first if missing: docker network create aegra_default
+  aegra_default:
+    external: true
+
+volumes:
+  video_data:
